@@ -76,6 +76,22 @@ Then open `http://localhost:5500/` (match the port and origin you added in Googl
 
 Host these three files on any static hosting (GitHub Pages, Netlify, Vercel, S3 static site, etc.). Ensure the hosted origin is added under Authorized JavaScript origins in your OAuth client.
 
+#### Deploy on Vercel (recommended)
+
+1. Push this folder to a Git repo (GitHub/GitLab/Bitbucket).
+2. In Vercel, New Project → Import your repo.
+3. Framework preset: Other. Build command: none. Output directory: `.` (project root).
+4. Deploy. Your app will be available at `https://YOUR-PROJECT.vercel.app`.
+5. In Google Cloud → Credentials → Your OAuth Web client → Authorized JavaScript origins, add:
+   - Your production domain: `https://YOUR-PROJECT.vercel.app` (or your custom domain)
+   - Optionally Vercel preview wildcard origins cannot be added; instead add preview URLs you actually use (or test on production and localhost).
+   - Keep localhost origin for local dev (e.g., `http://localhost:5500`).
+6. Save, wait 1–2 minutes, then reload your deployed app and sign in.
+
+Notes:
+- No environment variables or server functions are needed for this project.
+- Do not add any OAuth client secret to Vercel; the browser flow does not use it.
+
 ### 7) Notes & Limits
 
 - This app requires internet and a Google account with Drive/Sheets access.

@@ -104,6 +104,19 @@ window.googleLoaded = function () {
     maybeEnableUI();
 };
 
+// If scripts already loaded before this file, run initializers now
+try {
+    if (window.__gapiScriptLoaded && typeof window.gapiLoaded === "function") {
+        // Re-run to ensure client is initialized
+        window.gapiLoaded();
+    }
+} catch (e) { console.error(e); }
+try {
+    if (window.__googleScriptLoaded && typeof window.googleLoaded === "function") {
+        window.googleLoaded();
+    }
+} catch (e) { console.error(e); }
+
 function maybeEnableUI() {
     const ready = gapiReady && googleReady;
     setEnabled(setupBtn, ready && !!accessToken);

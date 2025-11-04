@@ -101,8 +101,19 @@
         </section>
     </div>
 
-    <!-- <script src="https://accounts.google.com/gsi/client" onload="googleLoaded()" async defer></script>
-    <script src="https://apis.google.com/js/api.js" onload="gapiLoaded()" async defer></script> -->
+    <script>
+        // Ensure global callbacks exist before external scripts fire onload
+        window.__gapiScriptLoaded = false;
+        window.__googleScriptLoaded = false;
+        function gapiLoaded() {
+            window.__gapiScriptLoaded = true;
+            if (window.gapiLoaded) try { window.gapiLoaded(); } catch (e) { console.error(e); }
+        }
+        function googleLoaded() {
+            window.__googleScriptLoaded = true;
+            if (window.googleLoaded) try { window.googleLoaded(); } catch (e) { console.error(e); }
+        }
+    </script>
     <script async defer src="https://apis.google.com/js/api.js" onload="gapiLoaded()"></script>
     <script async defer src="https://accounts.google.com/gsi/client" onload="googleLoaded()"></script>
 

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Laptop Inward/Outward</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <meta name="google-signin-client_id"
+        content="965459027801-9gpdmqec90f6pjcamirr7pnfqs5ejjuc.apps.googleusercontent.com" />
+</head>
+
+<body>
+    <div id="app">
+        <header>
+            <h1>Laptop Inward / Outward</h1>
+            <div id="auth">
+                <button id="btn-signin">Sign in with Google</button>
+                <button id="btn-signout" style="display:none;">Sign out</button>
+                <span id="auth-status"></span>
+            </div>
+        </header>
+
+        <section id="setup">
+            <h2>Drive Setup</h2>
+            <button id="btn-ensure-structure" disabled>Ensure Folder & Sheets</button>
+            <div id="setup-status"></div>
+        </section>
+
+        <section id="inward">
+            <h2>Inward</h2>
+            <form id="inward-form">
+                <label>Brand
+                    <select id="inward-brand" required>
+                        <option value="">Select brand</option>
+                        <option>dell</option>
+                        <option>HP</option>
+                        <option>apple</option>
+                        <option>lenovo</option>
+                        <option>asus</option>
+                        <option>acer</option>
+                        <option>other</option>
+                    </select>
+                </label>
+                <label>MTM <input id="inward-mtm" type="text" required /></label>
+                <label>Configuration <input id="inward-config" type="text" required /></label>
+                <label>In Date <input id="inward-date" type="date" required /></label>
+                <label>Qty <input id="inward-qty" type="number" min="1" step="1" required /></label>
+                <label>Bag
+                    <select id="inward-bag" required>
+                        <option value="">Select</option>
+                        <option>yes</option>
+                        <option>no</option>
+                    </select>
+                </label>
+                <label>NLC <input id="inward-nlc" type="text" /></label>
+                <button type="submit" disabled>Add Inward</button>
+            </form>
+
+            <div class="toolbar">
+                <input id="inward-search" type="text" placeholder="Search inward..." />
+                <button id="refresh-inward" disabled>Refresh Inward</button>
+            </div>
+            <div id="inward-list"></div>
+        </section>
+
+        <section id="outward">
+            <h2>Outward</h2>
+            <form id="outward-form">
+                <label>Brand
+                    <select id="outward-brand" required>
+                        <option value="">Select brand (from Inward)</option>
+                    </select>
+                </label>
+                <label>MTM <input id="outward-mtm" type="text" required /></label>
+                <label>Configuration <input id="outward-config" type="text" required /></label>
+                <label>Out Date <input id="outward-date" type="date" required /></label>
+                <label>Qty <input id="outward-qty" type="number" min="1" step="1" required /></label>
+                <label>Bag
+                    <select id="outward-bag" required>
+                        <option value="">Select</option>
+                        <option>yes</option>
+                        <option>no</option>
+                    </select>
+                </label>
+                <label>NLC <input id="outward-nlc" type="text" /></label>
+                <button type="submit" disabled>Add Outward</button>
+            </form>
+
+            <div class="toolbar">
+                <input id="outward-search" type="text" placeholder="Search outward..." />
+                <button id="refresh-outward" disabled>Refresh Outward</button>
+            </div>
+            <div id="outward-list"></div>
+        </section>
+
+        <section id="summary">
+            <h2>Summary</h2>
+            <button id="refresh-summary" disabled>Refresh Summary</button>
+            <div id="summary-list"></div>
+        </section>
+    </div>
+
+    <!-- <script src="https://accounts.google.com/gsi/client" onload="googleLoaded()" async defer></script>
+    <script src="https://apis.google.com/js/api.js" onload="gapiLoaded()" async defer></script> -->
+    <script async defer src="https://apis.google.com/js/api.js" onload="gapiLoaded()"></script>
+    <script async defer src="https://accounts.google.com/gsi/client" onload="googleLoaded()"></script>
+
+    <script src="./app.js"></script>
+    <script>
+        document.getElementById("inward-date").value = new Date().toISOString().slice(0, 10);
+        document.getElementById("outward-date").value = new Date().toISOString().slice(0, 10);
+    </script>
+</body>
+
+</html>
